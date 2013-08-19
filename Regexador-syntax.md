@@ -22,10 +22,30 @@ Now: Let's look at data types and expressions.
 - An explicit character class is enclosed in single quotes.
 - A character range is two character literals separated by a hyphen.
 - Thus 'abcdefg' is the same as `a-`g (or in traditional syntax [abcdefg] is the same as [a-g])
+- A POSIX "named class" can be specified by preceding its name by a percent sign.
 - Negation is accomplished by the tilde (~); in a character range, it replaces the hyphen.
 - Thus ~'abcdefg' means the same as `a~`g ([^abcdefg] or [^a-g])
 - A negated character yields a class: ~`x in traditional syntax is [^x]
 - There is no such thing as a negated string or negated integer.
 
+**Repetition**
 
+- Any pattern may be "repeated" using a prefix form (rather than the traditional postfix form).
+- The syntax is simply an integer (or a pair of comma-separated integers) followed by an asterisk and a pattern.
+- Thus 3 * "abc" in traditional syntax would be /abcabcabc/ or better /(abc){3}/
+- Or 3,5 * `x would correspond to /x{3,5}/ 
+- Limitation: There is currently no way to specify "unlimited" repetitions as with /x{3,}/
+- The keyword **any** means "0 or more": any `x  means /x*/
+- The keyword **many** means "1 or more": many `x  means /x+/
+- The keyword **maybe** means "0 or more": maybe `x  means /x?/
 
+**Concatenation, alternation, and precedence **
+
+- Keywords such as any/many/maybe bind tightly with their arguments
+- Concatenation of patterns is the next lower level of precedence
+- Alternation is the lowest level of all
+- Parentheses are allowed
+- Example: "abc" "def" means the same as "abcdef"  (/abcdef/)
+- Example: "abc" 'def' in traditional syntax is /abc[def]/
+- Example: "abc" maybe "def" "ghi" is the same as "abc" (maybe "def") "ghi"  (which means /abc(def)?ghi/)
+- Example: "abc" | "def" 'ghi'  is the same as "abc" | ("def" 'ghi') (meaning /abc|(def[ghi])/
