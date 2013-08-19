@@ -39,7 +39,7 @@ Now: Let's look at data types and expressions.
 - The keyword **many** means "1 or more": many `x  means /x+/
 - The keyword **maybe** means "0 or more": maybe `x  means /x?/
 
-**Concatenation, alternation, and precedence **
+**Concatenation, alternation, and precedence**
 
 - Keywords such as any/many/maybe bind tightly with their arguments
 - Concatenation of patterns is the next lower level of precedence
