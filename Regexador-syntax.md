@@ -33,17 +33,17 @@ Now: Let's look at data types and expressions.
 - Most of these which have traditionally been expressed as single characters are now like keywords.
 - They differ from ordinary keywords (or variables) in that they are fully capitalized.
 - Some are concepts taken from traditional regular expressions:
-. WB (word boundary - same as /^/)
-. BOS (beginning of string - same as /\b/)
-. EOS (end of string - same as /$/)
-. ANY (any character - same as /./)
+    * WB (word boundary - same as /^/)
+    * BOS (beginning of string - same as /\b/)
+    * EOS (end of string - same as /$/)
+    * ANY (any character - same as /./)
 - Some are aliases for other entities:
-. X (same as ANY)
-. D (same as D9 or traditionally /[0-9]/ or /[[:digit:]]/)
+    * X (same as ANY)
+    * D (same as D9 or traditionally /[0-9]/ or /[[:digit:]]/)
 - Some are merely for convenience
-. CR (carriage return)
-. LF (linefeed)
-. SPACES (/[ \t]*/)
+    * CR (carriage return)
+    * LF (linefeed)
+    * SPACES (/[ \t]*/)
 
 **Repetition**
 
