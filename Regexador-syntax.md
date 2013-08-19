@@ -1,4 +1,4 @@
-The syntax of Regexador is partly experimental in nature. This means that *it may change* as the project evolves. It also means that some syntax choices were made for reasons that were: arbitrary or aesthetic; a mere attempt to "shake things up" by being new or original; curiosity over the perceptions that others would have.
+The syntax of Regexador is partly experimental in nature. This means that **it may change** as the project evolves. It also means that some syntax choices were made for reasons that were: arbitrary or aesthetic; a mere attempt to "shake things up" by being new or original; curiosity over the perceptions that others would have.
 
 In general, Regexador is line-oriented. There is no explicit provision for line continuation or for expressions that span multiple lines. This is intentional, as it encourages the breaking up of longer expressions into shorter ones. If a pattern is excessively long, it can (and should) be broken into parts by assigning those parts to variables.
 
@@ -8,24 +8,24 @@ Comments in Regexador work as in Ruby: Everything from # to the end of the line 
 
 Now: Let's look at data types and expressions.
 
-### Characters, strings, and numbers
+**Characters, strings, and numbers**
 
-A character literal is simply a character preceded by a backtick (`).
-There is a tentative plan to allow Unicode character literals via a notation
+- A character literal is simply a character preceded by a backtick (`).
+- There is a tentative plan to allow Unicode character literals via a notation
   such as &2345 (meaning codepoint 0x2345). This is not yet implemented.
-A character string is enclosed in double quotes.
-There is no real difference between a character literal and a string literal of length 1.
-There are integers in Regexador, but they are nonnegative (unsigned) and there is no arithmetic possible with them at this time.
+- A character string is enclosed in double quotes.
+- There is no real difference between a character literal and a string literal of length 1.
+- There are integers in Regexador, but they are nonnegative (unsigned) and there is no arithmetic possible with them at this time.
 
-### Ranges, classes, and negations
+**Ranges, classes, and negations**
 
-An explicit character class is enclosed in single quotes.
-A character range is two character literals separated by a hyphen.
-Thus 'abcdefg' is the same as `a-`g (or in traditional syntax [abcdefg] is the same as [a-g])
-Negation is accomplished by the tilde (~); in a character range, it replaces the hyphen.
-Thus ~'abcdefg' means the same as `a~`g ([^abcdefg] or [^a-g])
-A negated character yields a class: ~`x in traditional syntax is [^x]
-There is no such thing as a negated string or negated integer.
+- An explicit character class is enclosed in single quotes.
+- A character range is two character literals separated by a hyphen.
+- Thus 'abcdefg' is the same as `a-`g (or in traditional syntax [abcdefg] is the same as [a-g])
+- Negation is accomplished by the tilde (~); in a character range, it replaces the hyphen.
+- Thus ~'abcdefg' means the same as `a~`g ([^abcdefg] or [^a-g])
+- A negated character yields a class: ~`x in traditional syntax is [^x]
+- There is no such thing as a negated string or negated integer.
 
 
 
