@@ -1,8 +1,8 @@
 Regular expressions have a very terse syntax. There are several historical reasons for this:
-  1 Arguably they originate in mathematics as opposed to computer science.
-  1 They were created by very smart people who were accustomed to terse syntax.
-  1 They found their way into computer science at a time when memory was extremely precious or expensive (witness the decision in Unix to represent end-of-line as a single linefeed rather than as "carriage return + linefeed").
-  1 Those same people were people who hated to type (thus giving us abbreviations such as ls and mv).
+1 Arguably they originate in mathematics as opposed to computer science.
+1 They were created by very smart people who were accustomed to terse syntax.
+1 They found their way into computer science at a time when memory was extremely precious or expensive (witness the decision in Unix to represent end-of-line as a single linefeed rather than as "carriage return + linefeed").
+1 Those same people were people who hated to type (thus giving us abbreviations such as ls and mv).
 
 Compared to programming in binary via toggle switches (or to using paper tape or punched cards), this traditional syntax is a breath of fresh air. However, while languages in general have become more sophisticated and readable, regular expression syntax has not changed quite so much.
 
