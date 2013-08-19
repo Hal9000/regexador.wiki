@@ -28,6 +28,23 @@ Now: Let's look at data types and expressions.
 - A negated character yields a class: ~`x in traditional syntax is [^x]
 - There is no such thing as a negated string or negated integer.
 
+**Anchors and other predefined entities**
+
+- Most of these which have traditionally been expressed as single characters are now like keywords.
+- They differ from ordinary keywords (or variables) in that they are fully capitalized.
+- Some are concepts taken from traditional regular expressions:
+. WB (word boundary - same as /^/)
+. BOS (beginning of string - same as /\b/)
+. EOS (end of string - same as /$/)
+. ANY (any character - same as /./)
+- Some are aliases for other entities:
+. X (same as ANY)
+. D (same as D9 or traditionally /[0-9]/ or /[[:digit:]]/)
+- Some are merely for convenience
+. CR (carriage return)
+. LF (linefeed)
+. SPACES (/[ \t]*/)
+
 **Repetition**
 
 - Any pattern may be "repeated" using a prefix form (rather than the traditional postfix form).
@@ -49,3 +66,14 @@ Now: Let's look at data types and expressions.
 - Example: "abc" 'def' in traditional syntax is /abc[def]/
 - Example: "abc" maybe "def" "ghi" is the same as "abc" (maybe "def") "ghi"  (which means /abc(def)?ghi/)
 - Example: "abc" | "def" 'ghi'  is the same as "abc" | ("def" 'ghi') (meaning /abc|(def[ghi])/
+
+**Variables and definitions**
+
+**The match clause**
+
+**Capture variables**
+
+**More examples**
+
+**What's missing?**
+
