@@ -11,6 +11,7 @@ For simplification:
 - Not all POSIX classes are listed
 - It is understood that keywords cannot be used as variable names
 
+To understand BNF, see any reference.
 
      Program  ::= Definitions? MatchClause
 
