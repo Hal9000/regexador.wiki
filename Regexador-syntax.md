@@ -74,6 +74,12 @@ Now: Let's look at data types and expressions.
 - variables may not be named the same as any keyword 
 - a variable may only be assigned a value which is a pattern or an integer
 - ordinary variables are distinct from "match variables" which start with an @ and only appear in the match clause
+- (Not implemented yet) The match will allow parameters to be passed into the match:
+    * parameters look like Ruby symbols (:name)
+    * they are passed in as keys in a hash
+    * a parameter may only have a value that is a string or number
+    * parameters may be referenced anywhere a string or number may appear
+    * thus they may appear in the definitions section or in the match clause
 
 **The match clause**
 
@@ -88,5 +94,61 @@ Now: Let's look at data types and expressions.
 
 **More examples**
 
-**What's missing?**
+Here are some short programs illustrating some of what is described in the previous paragraphs.
 
+    # Match an IP address
+    dot = "."
+    num = "25" D5 | `2 D4 D | maybe D1 0,2*D
+    match WB num dot num dot num dot num WB end
+
+    # Match multiple kinds of credit card numbers
+    visa     = `4 12*D maybe 3*D
+    mc       = `5 D5 14*D
+    discover = `6 ("011" | `5 2*D) 12*D
+    amex     = `3 '47' 13*D
+    diners   = `3 (`0 D5 | '68' D) 11*D
+    jcb      = ("2131"|"1800"|"35" 3*D) 11*D
+    match visa | mc | discover | amex | diners | jcb end
+
+    # Match a US phone number (with captures) 
+    match
+      @area_code = 3 * D
+      `-
+      @prefix = 3*D
+      `-
+      @last4 = 4*D
+    end
+
+**Known bugs and limitations**
+
+Some of these will be fixed or changed in the future. Others may not.
+- There are almost certainly still problems with escaping regex meta-characters.
+- The generated regex often has extraneous parentheses.
+- Numbered captures are not supported (but named captures are encouraged)
+- No syntax checking is currently done on such things as POSIX character class names.
+- Expressions cannot be split across lines. There is currently no plan to change this.
+- Named captures are methods on the returned match object. Therefore it is possible for a capture variable to conflict with an ordinary method name on a class. This may change.
+- There is no attempt to optimize or minimize the generated regex.
+- Parsing is probably "slow." As it is rarely done and the input should be small, this may not matter.
+
+**What's missing? What's planned?**
+
+There are several pieces of functionality that are planned but don't exist yet.
+
+The most important missing pieces are:
+- No case insensitivity
+- No concepts such as greedy, non-greedy, lazy
+- No backreferences
+- No lookahead (positive or negative)
+- No lookbehind (positive or negative)
+- No possessive quantifiers
+
+Additionally:
+- We currently cannot pass parameters into the match
+- Many useful anchors and other entities are not yet defined
+- No support yet for explicitly specifying a Unicode codepoint (&nnnn) as a character
+- The to_regex method does not have an option to output a /x-style (multiline) regex
+
+Possible future developments:
+- a "thru" keyword:     thru "abc"     # means /.*abc/
+- a "between" keyword:  between \`< `>  # means /\\<[^\\<\\>]*\\>/
