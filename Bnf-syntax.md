@@ -11,32 +11,33 @@ For simplification:
 - Not all POSIX classes are listed
 - It is understood that keywords cannot be used as variable names
 
-    Program  ::= Definitions? MatchClause
 
-    Definitions ::= Assignment*
-    Assignment  ::= Variable '=' Value EOL
-    Variable ::= LowerCaseLetter (LowerCaseLetter | Digit | '_')*
-    Value ::= Number | Pattern
+     Program  ::= Definitions? MatchClause
 
-    MatchClause ::= OneLineClause | MultilineClause
-    OneLineClause ::= 'match' Pattern+ 'end'
-    MultiLineClause ::= 'match' EOL MatchLine+ 'end'
-    MatchLine ::= ( CaptureVar '=' )? Pattern EOL
-    CaptureVar ::= '@' Variable
+     Definitions ::= Assignment*
+     Assignment  ::= Variable '=' Value EOL
+     Variable ::= LowerCaseLetter (LowerCaseLetter | Digit | '_')*
+     Value ::= Number | Pattern  
 
-    Pattern  ::= Concatenation ( '|' Concatenation )*
-    Concatenation ::= FancyPattern+
-    FancyPattern ::= SimplePattern | Qualifier | Repetition | Parenthesized
-    SimplePattern ::= Predefined | Range | NegatedChar | POSIXClass | String | CharClass | Char | Variable
-    Qualifier ::= ( 'any' | 'many' | 'maybe' ) FancyPattern
-    Repetition ::= Number ( ',' Number )? '*' FancyPattern
-    Parenthesized ::= '(' Pattern ')'
-    Predefined ::= BOS | EOS | WB | many_others
+     MatchClause ::= OneLineClause | MultilineClause
+     OneLineClause ::= 'match' Pattern+ 'end'
+     MultiLineClause ::= 'match' EOL MatchLine+ 'end'
+     MatchLine ::= ( CaptureVar '=' )? Pattern EOL
+     CaptureVar ::= '@' Variable
 
-    Char ::= '`' PrintableChar
-    String ::= '"' PrintableChar* '"'
-    NegatedChar ::= '~' Char
-    Range ::= Char ('-' | '~') Char
+     Pattern  ::= Concatenation ( '|' Concatenation )*
+     Concatenation ::= FancyPattern+
+     FancyPattern ::= SimplePattern | Qualifier | Repetition | Parenthesized
+     SimplePattern ::= Predefined | Range | NegatedChar | POSIXClass | String | CharClass | Char | Variable
+     Qualifier ::= ( 'any' | 'many' | 'maybe' ) FancyPattern
+     Repetition ::= Number ( ',' Number )? '*' FancyPattern
+     Parenthesized ::= '(' Pattern ')'
+     Predefined ::= BOS | EOS | WB | many_others
 
-    CharClass ::= '~'? "'" Char+ "'"
-    POSIXClass ::= '%' ("alpha" | "alnum" | "digit" | many_others)
+     Char ::= '`' PrintableChar
+     String ::= '"' PrintableChar* '"'
+     NegatedChar ::= '~' Char
+     Range ::= Char ('-' | '~') Char
+     
+     CharClass ::= '~'? "'" Char+ "'"
+     POSIXClass ::= '%' ("alpha" | "alnum" | "digit" | many_others)
