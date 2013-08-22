@@ -1,3 +1,5 @@
+### Regaxador Wiki: Table of Contents
+
 - [[Introduction]]
 - [[Acknowledgements]]
 - [[Overview]]
