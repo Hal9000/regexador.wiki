@@ -4,7 +4,7 @@ In general, Regexador is line-oriented. There is no explicit provision for line 
 
 The exception to this is the "match clause" itself. This can be written as a single line or in a multi-line form. Where capture variables are used (as we shall see), the multi-line form is necessary.
 
-Comments in Regexador work as in Ruby: Everything from # to the end of the line is a comment.
+Comments in Regexador work as in Ruby: Everything from # to the end of the line is a comment. In addition, blank lines are allowed anywhere and are not significant.
 
 Now: Let's look at data types and expressions.
 
@@ -39,7 +39,7 @@ Now: Let's look at data types and expressions.
     * ANY (any character - same as /./)
 - Some are aliases for other entities:
     * X (same as ANY)
-    * D (same as D9 or traditionally /[0-9]/ or /[[:digit:]]/)
+    * D (same as D9 or traditionally /[0-9]/ or /[\[:digit:]]/)
 - Some are merely for convenience
     * CR (carriage return)
     * LF (linefeed)
@@ -69,9 +69,22 @@ Now: Let's look at data types and expressions.
 
 **Variables and definitions**
 
+- the definitions section is optional and is used to define "pieces" that will make up the pattern
+- variable names start with a lowercase letter and may contain lowercase letters, underscores, and digits
+- variables may not be named the same as any keyword 
+- a variable may only be assigned a value which is a pattern or an integer
+- ordinary variables are distinct from "match variables" which start with an @ and only appear in the match clause
+
 **The match clause**
 
-**Capture variables**
+- the match clause follows the definition section and is used to describe the exact form of the pattern
+- it always starts with the keyword "match" and ends with the keyword "end"
+- in the one-line form, all tokens are specified on a single line
+- in the multi-line form: 
+    * "match" and "end" each appear on lines by themselves
+    * each intervening line represents a single sub-pattern 
+    * a pattern may be stored by assigning it to a "match variable"
+    * match variables (starting with @) are available later as named captures
 
 **More examples**
 
