@@ -145,6 +145,7 @@ The most important missing pieces are:
 
 Additionally:
 - We currently cannot pass parameters into the match
+- Currently variables cannot replace numbers in a repetition
 - Many useful anchors and other entities are not yet defined
 - No support yet for explicitly specifying a Unicode codepoint (&nnnn) as a character
 - The to_regex method does not have an option to output a /x-style (multiline) regex
