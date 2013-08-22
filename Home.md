@@ -4,4 +4,4 @@
 - [[Motivation]]
 - [[Regexador syntax and semantics]]
 - [[Syntax in BNF]]
-- [[Railroad diagrams]]
+- [[Syntax diagrams]]
