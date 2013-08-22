@@ -3,5 +3,3 @@
 - [[Introduction]]
 - [[Motivation]]
 - [[Regexador syntax and semantics]]
-
-- [[The original README]]
