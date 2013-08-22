@@ -3,3 +3,5 @@
 - [[Introduction]]
 - [[Motivation]]
 - [[Regexador syntax and semantics]]
+- [[BNF syntax]]
+- [[Railroad diagrams]]
