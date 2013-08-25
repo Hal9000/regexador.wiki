@@ -1,4 +1,4 @@
-The syntax of Regexador is partly experimental in nature. This means that **it may change** as the project evolves. It also means that some syntax choices were made for reasons that were: arbitrary or aesthetic; a mere attempt to "shake things up" by being new or original; curiosity over the perceptions that others would have.
+The syntax of Regexador is partly experimental in nature. This means that **it may change** as the project evolves. It also means that some syntax choices were made for reasons that were: arbitrary or aesthetic, a mere attempt to "shake things up" by being new or original, or curiosity over the perceptions that others would have.
 
 In general, Regexador is line-oriented. There is no explicit provision for line continuation or for expressions that span multiple lines. This is intentional, as it encourages the breaking up of longer expressions into shorter ones. If a pattern is excessively long, it can (and should) be broken into parts by assigning those parts to variables.
 
