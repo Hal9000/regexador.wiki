@@ -152,4 +152,7 @@ Additionally:
 
 Possible future developments:
 - a "thru" keyword:     thru "abc"     # means /.*abc/
+- possibly "next" and "last"
+- "last" same as "thru":    last "abc"   # /.*abc/
+- "next" is non-greedy:     next "abc"   # /.*?abc/
 - a "between" keyword:  between \`< `>  # means /\\<[^\\<\\>]*\\>/
