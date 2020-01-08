@@ -1,6 +1,6 @@
 This is an informal representation of Regexador syntax in BNF (or actually a variant of BNF).
 It is used to generate the syntax diagrams (railroad diagrams) in the next section of the wiki, 
-via the site <http://railroad.my28msec.com/rr/ui>.
+via the site <https://www.bottlecaps.de/rr/ui>.
 
 For simplification:
 - This is *not* a rigorous grammar
